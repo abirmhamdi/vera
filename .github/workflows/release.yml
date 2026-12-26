@@ -1,0 +1,22 @@
+# Publishes a new version. Push a branch named "upload" with only
+# Vera-Setup.exe, latest.json and this file: they become the release
+# v<version>, which every installed Véra finds the next time it opens.
+name: Release
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version latest.json)
+          echo "$(jq -er .sha256 latest.json)  Vera-Setup.exe" | sha256sum -c
+          gh release create "v$version" Vera-Setup.exe latest.json --target main --title "Véra $version" --notes "Get it on https://abirmhamdi.github.io/vera/" --latest
+          git push origin --delete upload
