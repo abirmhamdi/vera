@@ -4,64 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Véra: calendar, tasks and notes for Windows</title>
-<meta name="description" content="Write on your calendar like on paper. Véra keeps your days, tasks, goals and notes in one calm window. Free for Windows.">
+<meta name="description" content="Write on your calendar like on paper. Véra keeps your days, tasks, projects and notes in one calm window. Free for Windows.">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Véra">
 <meta property="og:description" content="Your calendar, tasks and notes in one place. Free for Windows.">
-<meta property="og:image" content="https://abirmhamdi.github.io/vera/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abirmhamdi.github.io/vera/">
+<meta property="og:image" content="https://abirmhamdi.github.io/vera/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Write on your days. Véra’s calendar with tasks written on it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="name"><img src="logo.png" alt="" width="52" height="52">Véra</div>
+<header class="wrap top">
+  <a class="name" href="./"><img src="logo.png" alt="" width="40" height="40">Véra</a>
+  <nav><a href="#install">How to install</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
     <h1>Write on your days.</h1>
-    <p class="lead">Véra is a calendar you type on like paper. Every line becomes a task, and your goals, projects and notes sit right beside it.</p>
-    <div class="get">
-      <a class="button" href="https://github.com/abirmhamdi/vera/releases/latest/download/Vera-Setup.exe">Download for Windows</a>
-      <span class="small">Free. Windows 10 and 11, 25 MB.</span>
-    </div>
-  </header>
-  <main>
-    <div class="shot">
-      <picture>
-        <source srcset="dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="app" src="light.webp" width="1860" height="1080" fetchpriority="high"
-          alt="Véra showing December, with tasks written on the days, and beside it today's tasks and a project with its progress.">
-      </picture>
-      <img class="note a" src="note0.webp" width="390" height="390" alt="A green note: Groceries, oranges, bread, olive oil.">
-      <img class="note b" src="note1.webp" width="390" height="390" alt="A pink note with gift ideas.">
-    </div>
-
-    <section>
-      <h2>What it does</h2>
-      <dl>
-        <div><dt>Click a day and type</dt><dd>Each line is a task you can tick off, give a time, or drag to another day.</dd></div>
-        <div><dt>Reminders</dt><dd>Close the window and Véra stays by the clock, so reminders still arrive.</dd></div>
-        <div><dt>Things that come back</dt><dd>Tasks can repeat every day, week or month.</dd></div>
-        <div><dt>Projects and goals</dt><dd>Group tasks and watch the bar fill up as you finish them.</dd></div>
-        <div><dt>Notes on your desktop</dt><dd>Colored notes and checklists. Pin the ones you want to keep in sight.</dd></div>
-        <div><dt>Always up to date</dt><dd>Véra updates itself when it opens. Without internet it simply opens.</dd></div>
-      </dl>
-    </section>
-
-    <section>
-      <div class="card">
-        <h2>Installing it</h2>
-        <ol>
-          <li>Open <strong>Vera-Setup.exe</strong> once it has downloaded.</li>
-          <li>Windows may say it “protected your PC”, because it doesn’t know Véra yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-          <li>Continue with Google to find your things on any computer, or use Véra as a guest and keep everything on yours.</li>
-        </ol>
+    <div class="intro">
+      <p class="lead">A calendar you type on like paper, for students and anyone else with a lot to remember. Every line becomes a task, with your projects and notes right beside it.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/abirmhamdi/vera/releases/latest/download/Vera-Setup.exe">Download for Windows</a>
+        <p class="small">Free, for Windows 10 and 11</p>
       </div>
-    </section>
-  </main>
-  <footer>
-    <span>Made by Abir</span>
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/abirmhamdi/vera/issues">Report a problem</a>
-    <span>In English, French, German and Arabic</span>
-  </footer>
-</div>
+      <div class="send">
+        <button class="button" type="button" data-send>Send it to my computer</button>
+        <p class="small" role="status">Véra is a free app for Windows computers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="film">
+      <picture>
+        <source srcset="img/app-classic-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="app" data-shot="app" src="img/app-classic-light.webp" width="2480" height="1480" fetchpriority="high"
+          alt="Véra showing January, with tasks written on the days. Beside it are today's tasks and a trip to Lisbon that is a third done.">
+      </picture>
+      <video muted loop playsinline preload="none" aria-hidden="true"></video>
+      <button type="button" class="play" hidden>Pause</button>
+    </div>
+    <fieldset class="looks">
+      <legend>Try a theme</legend>
+      <label><input type="radio" name="look" value="classic-light"><i style="--a:#fff;--b:#007aff"></i>Classic</label>
+      <label><input type="radio" name="look" value="classic-dark"><i style="--a:#1c1c1e;--b:#007aff"></i>Classic, dark</label>
+      <label><input type="radio" name="look" value="cream-light"><i style="--a:#fdf3e6;--b:#b5743a"></i>Cream</label>
+      <label><input type="radio" name="look" value="cream-dark"><i style="--a:#2a1f1a;--b:#b5743a"></i>Cream, dark</label>
+    </fieldset>
+  </div>
+
+  <section class="wrap tasks">
+    <picture>
+      <source srcset="img/planner-classic-dark.webp" media="(prefers-color-scheme: dark)">
+      <img data-shot="planner" src="img/planner-classic-light.webp" width="608" height="1100" loading="lazy"
+        alt="Today's tasks: lunch with Nora at 12:30, find a hotel, buy paint. Below them the project Trip to Lisbon, 33 percent done.">
+    </picture>
+    <div>
+      <h2>Click a day and type. That’s a task.</h2>
+      <p>Tick it off, give it a time, or drag it to another day. The planner beside the calendar shows what today looks like.</p>
+      <dl>
+        <div><dt>Projects</dt><dd>Group tasks that belong together and watch the bar fill up.</dd></div>
+        <div><dt>Repeating tasks</dt><dd>Every day, week or month, without writing them again.</dd></div>
+        <div><dt>Reminders</dt><dd>They still arrive when the window is closed.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap">
+      <h2>Notes for everything else</h2>
+      <p>Lists, recipes, ideas. Keep them in Véra, or pull one out and leave it on your desktop.</p>
+    </div>
+    <div class="cards">
+      <img src="img/note-groceries.webp" width="600" height="600" loading="lazy" alt="A green note with a grocery checklist.">
+      <img src="img/note-gift.webp" width="600" height="600" loading="lazy" alt="A pink note with gift ideas.">
+      <img src="img/note-lentil.webp" width="600" height="600" loading="lazy" alt="A yellow note with a recipe for lentil soup.">
+      <img src="img/note-books.webp" width="600" height="600" loading="lazy" alt="A white note with books to read.">
+      <img src="img/note-packing.webp" width="600" height="600" loading="lazy" alt="A yellow note with a packing checklist.">
+    </div>
+  </section>
+
+  <section class="focus">
+    <div class="wrap">
+      <div>
+        <h2>Time to focus</h2>
+        <p>Click the time and the clock fills your screen. Choose Focus, and it counts down 25 minutes, then gives you a break. You can change the lengths.</p>
+      </div>
+      <img data-shot="focus" src="img/focus-classic-dark.webp" width="1760" height="1040" loading="lazy" alt="The focus timer: large flip cards showing 18 minutes and 23 seconds left.">
+    </div>
+  </section>
+
+  <!-- Take "hidden" away once these are real words from real people, with their OK -->
+  <section class="wrap words" hidden>
+    <h2>From people who use it</h2>
+    <div>
+      <figure><blockquote>Your friend’s own words go here.</blockquote><figcaption>Name</figcaption></figure>
+      <figure><blockquote>Your other friend’s own words go here.</blockquote><figcaption>Name</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Installing Véra</h2>
+    <ol class="steps">
+      <li><strong>Open Vera-Setup.exe</strong> once it has downloaded.</li>
+      <li><strong>If Windows stops it,</strong> click “More info”, then “Run anyway”. It says it “protected your PC” because it doesn’t know Véra yet.</li>
+      <li><strong>Log in with Google</strong> to find your things on any computer, or stay a guest and keep everything on yours.</li>
+    </ol>
+    <div class="last">
+      <a class="button get" href="https://github.com/abirmhamdi/vera/releases/latest/download/Vera-Setup.exe">Download for Windows</a>
+      <button class="button send" type="button" data-send>Send it to my computer</button>
+      <p class="small">Véra updates itself, and works without internet too.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Made by Abir</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/abirmhamdi/vera/issues">Report a problem</a>
+  <span>In English, French, German and Arabic</span>
+</footer>
+
+<script>
+{
+  // Trying a theme: the page and its pictures change with it
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const looks = [...document.querySelectorAll("[name=look]")];
+  let chosen = false;
+
+  // The clip on top of the picture, in the same theme. Without it the picture stays.
+  const film = document.querySelector(".film video"), play = document.querySelector(".play");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  let wanted = !calm, onScreen = false;
+  const run = () => { if (wanted && onScreen) film.play().catch(() => {}); else film.pause(); };
+  const load = look => { film.classList.remove("on"); film.src = `img/clip-${look}.mp4`; run(); };
+  film.addEventListener("playing", () => { film.classList.add("on"); });
+  play.hidden = false;
+  play.textContent = wanted ? "Pause" : "Play";
+  play.addEventListener("click", () => { wanted = !wanted; play.textContent = wanted ? "Pause" : "Play"; run(); });
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; run(); }, { threshold: .25 }).observe(film);
+
+  const mark = () => { looks.forEach(one => one.checked = one.value === (dark.matches ? "classic-dark" : "classic-light")); load(looks.find(one => one.checked).value); };
+  const show = look => {
+    document.documentElement.dataset.look = look;
+    load(look);
+    for (const img of document.querySelectorAll("[data-shot]")) {
+      const shot = img.dataset.shot;
+      img.parentElement.querySelector("source")?.remove();
+      img.src = `img/${shot}-${shot === "focus" ? look.split("-")[0] + "-dark" : look}.webp`;
+    }
+  };
+  mark();
+  dark.addEventListener("change", () => { if (!chosen) mark(); });
+  looks.forEach(one => one.addEventListener("change", () => { chosen = true; show(one.value); }));
+
+  // On a phone: send the link to where Véra can be installed
+  const link = "https://abirmhamdi.github.io/vera/";
+  const say = text => { document.querySelector("[role=status]").textContent = text; };
+  for (const button of document.querySelectorAll("[data-send]")) button.addEventListener("click", async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: "Véra", url: link }); return; }
+      await navigator.clipboard.writeText(link);
+      button.textContent = "Link copied";
+      say("Paste it in a message to yourself and open it on your computer.");
+    } catch (error) {
+      if (error.name !== "AbortError") say("On your computer, open abirmhamdi.github.io/vera");
+    }
+  });
+}
+</script>
 </body>
 </html>
