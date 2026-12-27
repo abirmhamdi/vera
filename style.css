@@ -3,8 +3,8 @@
 @font-face { font-family: Inter; src: url(inter-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 /* The app's own colors (app/style/theme.py), a little stronger where text needs it */
-:root, [data-look="classic-light"] {
-  color-scheme: light;
+:root {
+  color-scheme: only light;
   --bg: #f2f2f7; --band: #e3e3e8; --card: #fff; --text: #1c1c1e; --soft: #5b5b62; --line: #dcdce0;
   --accent: #0062d6; --on-accent: #fff; --shade: rgb(30 40 70 / .18);
   --clock: #000; --clock-text: #f2f2f7; --clock-soft: #a5a5ad;
@@ -17,19 +17,26 @@
   --clock: #000; --clock-text: #f2f2f7; --clock-soft: #a5a5ad;
 }
 }
-[data-look="classic-dark"] {
+/* A chosen theme comes after, and weighs more than, what the browser prefers */
+:root[data-look="classic-light"] {
+  color-scheme: only light;
+  --bg: #f2f2f7; --band: #e3e3e8; --card: #fff; --text: #1c1c1e; --soft: #5b5b62; --line: #dcdce0;
+  --accent: #0062d6; --on-accent: #fff; --shade: rgb(30 40 70 / .18);
+  --clock: #000; --clock-text: #f2f2f7; --clock-soft: #a5a5ad;
+}
+:root[data-look="classic-dark"] {
   color-scheme: dark;
   --bg: #000; --band: #1c1c1e; --card: #1c1c1e; --text: #f2f2f7; --soft: #a5a5ad; --line: #38383a;
   --accent: #4da3ff; --on-accent: #00152e; --shade: rgb(0 0 0 / .6);
   --clock: #000; --clock-text: #f2f2f7; --clock-soft: #a5a5ad;
 }
-[data-look="cream-light"] {
-  color-scheme: light;
+:root[data-look="cream-light"] {
+  color-scheme: only light;
   --bg: #fdf3e6; --band: #f1e2cd; --card: #fffcf7; --text: #43342a; --soft: #75614f; --line: #eadbc5;
   --accent: #985a25; --on-accent: #fff; --shade: rgb(90 60 30 / .2);
   --clock: #1b1310; --clock-text: #f6eadb; --clock-soft: #c4b19d;
 }
-[data-look="cream-dark"] {
+:root[data-look="cream-dark"] {
   color-scheme: dark;
   --bg: #1b1310; --band: #2a1f1a; --card: #2a1f1a; --text: #f6eadb; --soft: #bfac98; --line: #46382e;
   --accent: #e2a56b; --on-accent: #2a1809; --shade: rgb(0 0 0 / .5);
@@ -111,12 +118,11 @@ dd { color: var(--soft); }
 blockquote { font: 400 27px/1.4 Kalam, cursive; }
 figcaption { color: var(--soft); margin-top: 10px; }
 
-.steps { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; color: var(--soft); }
-.steps strong { display: block; color: var(--text); margin-bottom: 4px; }
-.last { text-align: center; margin-top: 56px; }
-.last .small { margin-top: 12px; }
-footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.install { padding-block: clamp(56px, 8vw, 100px) 34px; }
+.card { background: var(--card); border-radius: 18px; padding: 28px 30px; }
+.card h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 20px; }
+.card ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 62ch; }
+footer { padding: 30px 0 60px; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
 
 /* privacy.html */
 .text { max-width: 68ch; padding-bottom: 60px; }
@@ -130,7 +136,6 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--s
   .intro { grid-template-columns: 1fr; }
   .intro > div { justify-self: start; }
   .focus .wrap { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .top { padding-block: 14px; }
